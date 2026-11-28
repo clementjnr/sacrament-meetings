@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 
 import { getMeetings, getMeetingsTotalPages } from '@/lib/meetings-db';
 
@@ -12,6 +13,16 @@ interface MeetingsPageProps {
     page?: string;
   }>;
 }
+
+export const metadata: Metadata = {
+  title: 'Meeting programs | Sacrament Meeting Planner',
+  description: 'Browse, search, and review current and past sacrament meeting programs.',
+  openGraph: {
+    title: 'Meeting programs | Sacrament Meeting Planner',
+    description: 'Browse current and past sacrament meeting programs.',
+    images: ['/opengraph-image'],
+  },
+};
 
 export default async function MeetingsPage({
   searchParams,

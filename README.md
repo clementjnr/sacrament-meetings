@@ -26,3 +26,10 @@ npm run build
 
 Sample data is in `lib/meetings-db.ts`. It is in-memory and resets when the server restarts. Replace fictional names as appropriate before publishing.
 \n\n## Week 04\nCreate, edit, and delete meeting records using Server Actions, Zod validation, accessible form feedback, and Neon PostgreSQL persistence. Admin routes are available under `/admin/meetings`.\n
+## Week 05 authentication setup
+
+1. Install dependencies with `npm install`.
+2. Create the `admin_users` table in the connected Neon database (SQL is in the Week 05 instructions).
+3. Generate a bcrypt password hash with the command in the assignment guide and insert your administrator account.
+4. Add `AUTH_SECRET` and `NEXTAUTH_URL` to `.env.local` and to Vercel environment variables.
+5. The `/admin` route group is protected by `auth()` in `app/(admin)/admin/layout.tsx`; unauthenticated visitors are redirected to `/login`.
